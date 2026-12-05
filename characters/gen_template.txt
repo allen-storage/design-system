@@ -1,0 +1,11 @@
+Use your image generation tool to create exactly one image, then stop. The attached image is a style reference: a sheet of chat-app avatar characters. Match its drawing style exactly - the same thick, slightly wobbly, hand-drawn dark brown outline of even weight, the same chubby soft rounded forms, flat fills, tiny black dot eyes set close together, two small pink blush ovals, a very small smiling mouth, short stubby arms and legs, no gradients, no shading, no texture. Do not change the line style, the face construction or the proportions of the reference. Layout: one square 1:1 image divided into a clean 2x2 grid of four equal square panels, with no gaps, no borders, no dividing lines and no text. Each panel has its own flat solid background color that runs to the panel edges, and exactly one character, centered, filling about 70 percent of the panel. Each must read instantly when its panel is shrunk to 24 pixels: one big simple silhouette, large simple face, very few details.
+
+Draw four candidate designs for one more member of that family: {ROLE — 하는 일 한 줄, 봇 이름은 쓰지 않는다}. Each design has a clearly different silhouette:
+1) Top-left, flat {BACKGROUND 1} background: {SILHOUETTE + BODY COLOR + ONE PROP}.
+2) Top-right, flat {BACKGROUND 2} background: {SILHOUETTE + BODY COLOR + ONE PROP}.
+3) Bottom-left, flat {BACKGROUND 3} background: {SILHOUETTE + BODY COLOR + ONE PROP}.
+4) Bottom-right, flat {BACKGROUND 4} background: {SILHOUETTE + BODY COLOR + ONE PROP}.
+
+Do not draw circles, badges, frames or interface elements around the characters. Do not wrap bands, ribbons or straps around any body. No text, letters, numbers, logos or watermarks anywhere. Do not run shell commands or edit files.
+
+(프로젝트 아이콘이면 둘째 문단을 "an object with a face and no arms or legs"로 바꾼다. 실제 예: ../work/avatars/몽당_2026-12-05/gen/g1.txt)
