@@ -5,3 +5,4 @@ token*.json
 credentials*
 !tokens.json
 _local/
+__pycache__/

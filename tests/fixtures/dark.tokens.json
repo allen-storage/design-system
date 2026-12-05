@@ -1,0 +1,23 @@
+{
+  "color": {
+    "$type": "color",
+    "text": {
+      "main": {
+        "$value": "{color.gray.white}"
+      },
+      "weak": {
+        "$value": "{color.gray.mid}"
+      }
+    },
+    "bg": {
+      "page": {
+        "$value": "{color.gray.night}"
+      }
+    },
+    "chart": {
+      "two": {
+        "$value": "{color.gray.mid}"
+      }
+    }
+  }
+}

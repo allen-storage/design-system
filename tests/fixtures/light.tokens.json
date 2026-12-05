@@ -1,0 +1,29 @@
+{
+  "color": {
+    "$type": "color",
+    "alias1": {
+      "$value": "{color.gray.black}"
+    },
+    "alias2": {
+      "$value": "{color.alias1}"
+    },
+    "text": {
+      "main": {
+        "$value": "{color.alias2}"
+      },
+      "weak": {
+        "$value": "{color.gray.mid}"
+      }
+    },
+    "bg": {
+      "page": {
+        "$value": "{color.gray.white}"
+      }
+    },
+    "chart": {
+      "two": {
+        "$value": "{color.gray.mid}"
+      }
+    }
+  }
+}

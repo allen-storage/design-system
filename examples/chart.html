@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선 차트 예시</title>
+<!-- 정답 예시: 선 차트 하나. SVG의 fill·stroke에 var()를 쓴다. 아티팩트에서는 tokens.css 내용을 <style> 맨 앞에 붙여 넣는다. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg-page); color: var(--text-primary); font: var(--font-size-body)/var(--font-line-height-body) var(--font-family-sans); }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--space-32) max(5vw, var(--space-16)); }
+h1 { font-size: var(--font-size-heading); font-weight: var(--font-weight-semibold); line-height: var(--font-line-height-tight); margin: 0 0 var(--space-4); }
+.sub { margin: 0 0 var(--space-16); font-size: var(--font-size-small); color: var(--text-secondary); }
+.fig { position: relative; height: 320px; }
+.fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+svg text { font-family: var(--font-family-sans); font-size: 13px; fill: var(--text-secondary); paint-order: stroke; stroke: var(--bg-page); stroke-width: 4px; }
+svg .grid { stroke: var(--border-default); }
+svg .axis { stroke: var(--border-strong); }
+svg .s1 { stroke: var(--chart-1); fill: none; stroke-width: 3; }
+svg .s2 { stroke: var(--chart-3); fill: none; stroke-width: 2; }
+svg .dot { fill: var(--chart-4); }
+svg text.lab1 { fill: var(--chart-1); font-weight: 700; }
+svg text.hi { fill: var(--text-primary); font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>끝낸 일이 4주째 늘었다</h1>
+  <p class="sub">주별 끝낸 일(건) · 예시 자료</p>
+  <div class="fig"><svg id="c" role="img" aria-label="주별 끝낸 일: 올해는 4, 6, 8, 11건, 지난해는 5, 5, 6, 6건"></svg></div>
+</main>
+<script>
+{
+  const weeks = ["11월 2주", "11월 3주", "11월 4주", "12월 1주"];
+  const now = [4, 6, 8, 11], prev = [5, 5, 6, 6];
+  const s = document.getElementById("c");
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = { l: 28, r: 64, t: 16, b: 28 };
+    const max = 12, x = i => m.l + i * (W - m.l - m.r) / (weeks.length - 1), y = v => H - m.b - v / max * (H - m.t - m.b);
+    const line = d => d.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
+    const ticks = [0, 4, 8, 12].map(v => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("");
+    const xs = weeks.map((w, i) => (W < 520 && i % 2) ? "" : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${w}</text>`).join("");
+    const last = weeks.length - 1;
+    s.innerHTML = ticks + xs +
+      `<path class="s2" d="${line(prev)}"/><path class="s1" d="${line(now)}"/>` +
+      `<circle class="dot" cx="${x(last)}" cy="${y(now[last])}" r="5"/>` +
+      `<text class="lab1" x="${x(last) + 10}" y="${y(now[last]) + 4}">올해 ${now[last]}</text>` +
+      `<text x="${x(last) + 10}" y="${y(prev[last]) + 4}">지난해 ${prev[last]}</text>`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>

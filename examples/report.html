@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주간 봇 일 정리</title>
+<!-- 정답 예시: 정리 문서 한 장. 아티팩트에서는 아래 link 대신 tokens.css 내용을 <style> 맨 앞에 붙여 넣는다. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg-page); color: var(--text-primary); font: var(--font-size-body)/var(--font-line-height-body) var(--font-family-sans); }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--space-48) max(5vw, var(--space-16)); }
+h1 { font-size: var(--font-size-title); font-weight: var(--font-weight-semibold); line-height: var(--font-line-height-tight); letter-spacing: -0.02em; margin: 0 0 var(--space-12); }
+h2 { font-size: var(--font-size-heading); font-weight: var(--font-weight-semibold); line-height: var(--font-line-height-tight); margin: var(--space-48) 0 var(--space-12); }
+.lead { margin: 0; color: var(--text-secondary); max-width: 62ch; }
+.lead b { color: var(--text-primary); }
+mark { background: var(--bg-accent-subtle); color: inherit; padding: 0 var(--space-4); border-radius: var(--radius-sm); }
+.meta { margin-top: var(--space-16); font-size: var(--font-size-small); color: var(--text-secondary); }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: var(--space-16); margin-top: var(--space-32); border-top: 1px solid var(--border-strong); padding-top: var(--space-16); }
+.fig b { display: block; font-size: var(--font-size-title); font-weight: var(--font-weight-bold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fig span { font-size: var(--font-size-small); color: var(--text-secondary); }
+.up { color: var(--status-positive); }
+.down { color: var(--status-negative); }
+.bars { display: grid; gap: var(--space-8); }
+.bar { display: grid; grid-template-columns: 4.5em 1fr 2.5em; gap: var(--space-12); align-items: center; }
+.bar .track { height: 14px; }
+.bar .fill { height: 14px; border-radius: 2px; background: var(--chart-3); }
+.bar.main .fill { background: var(--chart-1); }
+.bar.hi .fill { background: var(--chart-4); }
+.bar b { text-align: right; font-variant-numeric: tabular-nums; }
+.note { font-size: var(--font-size-small); color: var(--text-secondary); margin-top: var(--space-8); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: var(--font-size-body); }
+th { text-align: left; font-weight: var(--font-weight-semibold); background: var(--bg-subtle); border-bottom: 1px solid var(--border-strong); padding: var(--space-8) var(--space-12); }
+td { border-bottom: 1px solid var(--border-default); padding: var(--space-8) var(--space-12); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-size: var(--font-size-small); border: 1px solid var(--border-default); border-radius: 99px; padding: 0 var(--space-8); color: var(--text-secondary); white-space: nowrap; }
+a { color: var(--text-accent); }
+.btn { display: inline-block; margin-top: var(--space-32); background: var(--accent-fill); color: var(--accent-on); text-decoration: none; font-weight: var(--font-weight-bold); padding: var(--space-8) var(--space-16); border-radius: var(--radius-md); }
+@media (max-width: 600px) { table { font-size: var(--font-size-small); } th, td { padding: var(--space-8) var(--space-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>이번 주 봇 일, 15건 중 11건을 끝냈다</h1>
+  <p class="lead"><b>벼리가 절반 가까이 처리했고, 남은 4건 중 3건은 Allen 결정을 기다린다.</b> 지난주보다 끝낸 일이 <mark>3건 늘었다</mark>.</p>
+  <p class="meta">2026-12-05 기준 · 예시 자료</p>
+
+  <div class="figs">
+    <div class="fig"><b>11</b><span>끝낸 일</span></div>
+    <div class="fig"><b class="up">+3</b><span>지난주보다</span></div>
+    <div class="fig"><b>3</b><span>Allen 결정 대기</span></div>
+    <div class="fig"><b class="down">1</b><span>막힌 일</span></div>
+  </div>
+
+  <h2>벼리가 가장 많이 끝냈다</h2>
+  <div class="bars" role="img" aria-label="봇별 끝낸 일: 벼리 5, 몽당 3, 모루 2, 티끌 1">
+    <div class="bar main"><span>벼리</span><div class="track"><div class="fill" style="width:100%"></div></div><b>5</b></div>
+    <div class="bar hi"><span>몽당</span><div class="track"><div class="fill" style="width:60%"></div></div><b>3</b></div>
+    <div class="bar"><span>모루</span><div class="track"><div class="fill" style="width:40%"></div></div><b>2</b></div>
+    <div class="bar"><span>티끌</span><div class="track"><div class="fill" style="width:20%"></div></div><b>1</b></div>
+  </div>
+  <p class="note">주 계열은 남색 하나, 짚을 한 곳(몽당, 새로 합류)만 강조색. 이름과 숫자를 막대 옆에 바로 단다.</p>
+
+  <h2>남은 일</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>일</th><th>맡은 봇</th><th>상태</th><th class="n">걸린 날</th></tr></thead>
+    <tbody>
+      <tr><td>디자인 시스템 1.0 확정</td><td>몽당</td><td><span class="tag">결정 대기</span></td><td class="n">1</td></tr>
+      <tr><td>주간 도구 업데이트</td><td>모루</td><td><span class="tag">진행</span></td><td class="n">2</td></tr>
+      <tr><td>월간 점검 편지</td><td>티끌</td><td><span class="tag">결정 대기</span></td><td class="n">3</td></tr>
+      <tr><td>새 봇 사진</td><td>몽당</td><td><span class="tag">막힘</span></td><td class="n">4</td></tr>
+    </tbody>
+  </table></div>
+
+  <a class="btn" href="#">전체 목록 보기</a>
+</main>
+</body>
+</html>

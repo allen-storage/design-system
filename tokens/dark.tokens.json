@@ -1,0 +1,86 @@
+{
+  "$description": "어두운 화면 역할 색 — 이름은 밝은 화면과 같고 값만 다름",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "page": {
+        "$value": "{color.base.night-900}",
+        "$description": "페이지 바탕"
+      },
+      "surface": {
+        "$value": "{color.base.night-800}",
+        "$description": "카드·표 면"
+      },
+      "subtle": {
+        "$value": "{color.base.night-700}",
+        "$description": "옅은 면(표 머리·코드)"
+      },
+      "accent-subtle": {
+        "$value": "{color.base.navy-900}",
+        "$description": "강조 옅은 면(형광펜·선택된 줄)"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.base.mist-100}",
+        "$description": "본문"
+      },
+      "secondary": {
+        "$value": "{color.base.mist-400}",
+        "$description": "보조·설명"
+      },
+      "accent": {
+        "$value": "{color.base.periwinkle-300}",
+        "$description": "링크·강조 글자"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.base.night-600}",
+        "$description": "기본 선"
+      },
+      "strong": {
+        "$value": "{color.base.night-500}",
+        "$description": "굵은 선·표 머리 아래"
+      }
+    },
+    "accent": {
+      "fill": {
+        "$value": "{color.base.periwinkle-300}",
+        "$description": "채운 버튼·주 계열"
+      },
+      "on": {
+        "$value": "{color.base.night-900}",
+        "$description": "채운 버튼 위 글자"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{color.base.periwinkle-300}",
+        "$description": "주 계열(남색)"
+      },
+      "2": {
+        "$value": "{color.base.navy-400}",
+        "$description": "둘째 계열"
+      },
+      "3": {
+        "$value": "{color.base.slate-400}",
+        "$description": "조용한 나머지"
+      },
+      "4": {
+        "$value": "{color.base.amber-400}",
+        "$description": "강조 한 곳만"
+      }
+    },
+    "status": {
+      "negative": {
+        "$value": "{color.base.red-300}",
+        "$description": "문제·감소"
+      },
+      "positive": {
+        "$value": "{color.base.green-300}",
+        "$description": "좋음·증가"
+      }
+    }
+  }
+}

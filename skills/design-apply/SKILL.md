@@ -1,0 +1,28 @@
+---
+name: design-apply
+description: Allen 개인 산출물(아티팩트·HTML 페이지·차트·슬라이드·공유 페이지·봇 사진·아이콘)을 만들 때 Allen 디자인 시스템(~/Documents/Claude/design-system)을 따르게 한다. 보이는 개인 산출물을 만들거나 고치기 전에 쓴다. 회사(다락·어피닛·SRST) 산출물과 메일·문서 초안에는 쓰지 않는다.
+---
+
+# design-apply — Allen 디자인 시스템 따르기
+
+원본: `~/Documents/Claude/design-system` (공개 GitHub `allen-storage/design-system`). 관리: 몽당.
+
+## 쓰지 않는 곳
+
+- **회사 산출물**(다락·어피닛·SRST 등): 그 회사 브랜드를 따른다. 이 시스템을 입히지 않는다.
+- **메일·문서 초안**: 서식 없이 볼드만.
+
+## 페이지·차트·슬라이드를 만들 때
+
+1. `README.md`(짧음)와 `foundations/README.md`를 읽는다.
+2. **색·글자·간격은 `tokens.css`의 변수만** 쓴다. #hex를 직접 쓰지 않는다.
+   - 아티팩트처럼 외부 CSS를 못 불러오는 곳: `tokens.css` 내용을 `<style>` 맨 앞에 그대로 붙여 넣는다.
+   - 글꼴: Orca 채팅 그림·HTML 파일은 `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css`. claude.ai 아티팩트는 외부 글꼴 CSS를 넣지 않는다(Google Fonts만 열림, 대체 글꼴로 보임).
+3. 모양은 `examples/`의 정답 예시를 베껴 시작한다: 정리 문서·표·막대 = `examples/report.html`, 선 차트 = `examples/chart.html`.
+4. 다 만들면 `python3 ~/Documents/Claude/design-system/tools/check.py <파일>`. 목록 밖 색이 나오면 메시지가 알려 주는 변수로 바꾼다.
+5. 화면은 **다크 모드 하나**다. `tokens.css`가 어두운 값을 정하니 밝은 테마나 색을 페이지에서 따로 만들지 않는다.
+
+## 그림·캐릭터가 필요할 때
+
+- 봇 사진·프로젝트 아이콘 규칙은 `characters/README.md`.
+- **새 색·아이콘·캐릭터가 필요하면 직접 만들지 말고 몽당에게 묻는다**: `orca orchestration send --to bot:몽당 --type question --subject "..." --body "쓰일 곳·크기·합격 기준"`.

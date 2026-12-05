@@ -2,6 +2,14 @@
 
 버전 규칙: 토큰·규칙 이름을 바꾸거나 지우면 큰 번호(1.0 → 2.0), 값 조정·규칙 추가는 가운데 번호(0.1 → 0.2), 문구만 고치면 끝 번호(0.2.0 → 0.2.1). 1.0은 v1(페이지용 색·글꼴)을 확정할 때.
 
+## 0.3.0 — 2026-12-05
+
+- 페이지 방향 **C 차분한 업무용** 확정(Allen 선택), 화면은 **다크 모드 하나**: 짙은 바탕·밝은 글자·푸른 남색 하나, Pretendard 하나.
+- 토큰을 DTCG 2025.10 형식으로: `tokens/base.tokens.json`(원시값·식구 색·글자·간격·모서리), `tokens/dark.tokens.json`(역할 색). 옛 `tokens.json`은 이것으로 바뀜.
+- `tokens.css` 자동 생성, `tools/build_tokens.py`·`tools/check.py`(대비 32건 통과, 목록 밖 색 검사) — 모루 작성.
+- `foundations/README.md`(색 닫힌 목록·글자·간격·차트·테마·하지 말 것), 정답 예시 `examples/report.html`·`examples/chart.html`.
+- `skills/design-apply/SKILL.md`(봇이 이 시스템을 따르게 하는 스킬 원본).
+
 ## 0.2.0 — 2026-12-05
 
 - 이모티콘 규칙을 `characters/`로 옮겨 **공통 문법 표 + 캐릭터 칸 표 + 새 식구 절차**로 정리.

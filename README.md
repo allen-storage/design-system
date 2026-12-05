@@ -1,28 +1,31 @@
 # Allen 디자인 시스템
 
-Allen 개인 산출물의 모양 규칙. 관리: 몽당. 지금 들어 있는 것은 **이모티콘 식구(봇 사진·프로젝트 아이콘)** 규칙이다. 페이지용 색·글꼴·정답 예시는 v1에서 더한다.
+Allen 개인 산출물의 모양 규칙. 관리: 몽당. 페이지 방향은 **C 차분한 업무용**, 화면은 **다크 모드 하나**(짙은 바탕·밝은 글자·푸른 남색 하나), 캐릭터는 **2번 이모티콘 손그림** 식구.
 
 ## 먼저 알 것
 
-1. 봇 사진·프로젝트 아이콘은 모두 **2번 이모티콘 손그림** 화풍의 한 식구다.
-2. 캐릭터마다 다른 것은 **바탕색·몸 색·실루엣·소품** 넷뿐이다. 나머지는 모두 같게.
-3. 24px에선 바탕색이 구분을 거의 결정한다. 새 캐릭터는 기존 모든 봇과 **D24 ≥ 35**.
-4. 봇과 그 봇이 일하는 프로젝트는 **같은 바탕색**, 나머지는 모두 다른 색.
-5. 금박, 3D 인형풍, 몸에 감은 줄·띠, 코랄·와인색은 **다시 내지 않는다**.
+1. 페이지·차트·슬라이드의 색·글자·간격은 **`tokens.css` 변수만** 쓴다. #hex 직접 금지. 글꼴은 Pretendard 하나.
+2. 강조색 남색은 한 화면에 한 가지 일에만. 그림자 대신 선. 제목은 결론을 말한다.
+3. 만든 파일은 `python3 tools/check.py <파일>`로 검사한다.
+4. 봇 사진·아이콘은 한 식구: 캐릭터마다 바탕색·몸 색·실루엣·소품만 다르고, 새 캐릭터는 기존 봇과 **D24 ≥ 35**.
+5. 회사 산출물에는 쓰지 않는다(회사 브랜드를 따름). 메일·문서 초안은 볼드만.
 
 ## 어디를 읽나
 
 | 할 일 | 읽을 곳 |
 |---|---|
-| 캐릭터 그리기·새 봇 사진 | `characters/README.md` (공통 문법·캐릭터 칸·절차·하지 말 것), `characters/gen_template.txt` |
-| 색 값 | `tokens.json` |
+| 페이지·차트·슬라이드 | `foundations/README.md`, 정답 예시 `examples/report.html`·`examples/chart.html` |
+| 캐릭터·봇 사진·아이콘 | `characters/README.md`, `characters/gen_template.txt` |
+| 색·글자·간격 값 | `tokens.css`(자동 생성) ← 원본 `tokens/base·dark.tokens.json`(DTCG 2025.10) |
+| 검사·변환 | `tools/README.md` |
 | 결정 이유·접은 안 | `decisions.md` |
 | 바뀐 것 | `CHANGELOG.md` |
-| 자산이 있는 곳 | `inventory.md` |
+| 봇이 이 시스템을 따르게 | `skills/design-apply/SKILL.md` |
 | 설계 근거 | `research/` |
 
 ## 운영
 
-- 원본은 이 저장소. claude.ai 'Allen 디자인 시스템' 아티팩트는 v1에서 만드는 사본(저장소 → 아티팩트 한 방향).
+- 이 저장소가 유일한 원본이다. claude.ai 사본은 두지 않는다.
+- 토큰을 고치면 `python3 tools/build_tokens.py`로 `tokens.css`를 다시 만들고 `python3 tools/check.py`로 대비를 확인한다.
 - 공개 저장소다. 개인적인 내용(결혼·여행·회사 자료·개인 경로·개인정보)은 넣지 않는다.
-- 적용 도구(코드는 모루 관리, 실행은 Allen "해" 뒤): `~/Documents/Claude/bot-avatars/_src/apply_avatar.js`, `~/Documents/Claude/project-icons/_src/apply_icon.js` (`ELECTRON_RUN_AS_NODE=1 /Applications/Orca.app/Contents/MacOS/Orca <스크립트> list|set …`)
+- 적용 도구(코드는 모루 관리, 실행은 Allen "해" 뒤): `~/Documents/Claude/bot-avatars/_src/apply_avatar.js`, `~/Documents/Claude/project-icons/_src/apply_icon.js`

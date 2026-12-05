@@ -49,7 +49,7 @@
 4. **재기**: `lab.py metrics`로 기존 모든 봇과 D24. 35 미만이면 `lab.py recolor2 bg=#…`로 바탕만 바꿔 다시 잰다.
 5. **보여 주기**: 실제 크기 비교판(`lab.py board`)을 채팅에 그림으로 보여 주고 Allen이 고른다.
 6. **적용**: Allen "해" 뒤 `apply_avatar.js` / `apply_icon.js`. 저장값 대조.
-7. **기록**: 이 표에 칸 추가, `../decisions.md`에 확정·접은 안, `../tokens.json`에 색.
+7. **기록**: 이 표에 칸 추가, `../decisions.md`에 확정·접은 안, `../tokens/base.tokens.json`에 색(그 뒤 `tools/build_tokens.py`).
 
 작업물은 `../work/avatars/<이름>_<날짜>/`에서 만든다.
 
