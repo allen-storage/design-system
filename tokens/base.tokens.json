@@ -3,7 +3,7 @@
   "color": {
     "$type": "color",
     "family": {
-      "byeori": {
+      "colli": {
         "bg": {
           "$value": {
             "colorSpace": "srgb",
@@ -14,19 +14,19 @@
             ],
             "hex": "#fdda55"
           },
-          "$description": "벼리 봇 사진 바탕 = Personal 프로젝트 바탕"
+          "$description": "콜리 봇 사진 바탕 = Personal 프로젝트 바탕"
         },
         "body": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.8706,
-              0.7765,
-              0.9647
+              1.0,
+              0.9647,
+              0.9176
             ],
-            "hex": "#dec6f6"
+            "hex": "#fff6ea"
           },
-          "$description": "벼리 몸(라벤더)"
+          "$description": "콜리 몸(검정·크림 중 크림)"
         }
       },
       "tikkeul": {
@@ -146,7 +146,7 @@
             ],
             "hex": "#fdda55"
           },
-          "$description": "Personal 프로젝트 아이콘 바탕(벼리 짝)"
+          "$description": "Personal 프로젝트 아이콘 바탕(콜리 짝)"
         }
       },
       "srst": {
