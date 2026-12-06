@@ -6,3 +6,6 @@ credentials*
 !tokens.json
 _local/
 __pycache__/
+
+# 몽당 작업 폴더(시안) — 저장소 루트의 work/ 만
+/work/
