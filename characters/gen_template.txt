@@ -8,4 +8,4 @@ Draw four candidate designs for one more member of that family: {ROLE — 하는
 
 Do not draw circles, badges, frames or interface elements around the characters. Do not wrap bands, ribbons or straps around any body. No text, letters, numbers, logos or watermarks anywhere. Do not run shell commands or edit files.
 
-(프로젝트 아이콘이면 둘째 문단을 "an object with a face and no arms or legs"로 바꾼다. 실제 예: ../work/avatars/몽당_2026-12-05/gen/g1.txt)
+(프로젝트 아이콘이면 둘째 문단을 "an object with a face and no arms or legs"로 바꾼다. 실제 예: gen_example.txt)
