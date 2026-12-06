@@ -2,7 +2,7 @@
 
 | 무엇 | 어디 | 상태 |
 |---|---|---|
-| 봇 사진(적용본 512px) | `~/Documents/Claude/bot-avatars/적용_2026-12-05/`(티끌·별지기) · `적용_2026-12-05c/`(모루) · 이 저장소 `assets/avatars/콜리.png`·`몽당.png` | 지금 쓰는 것 |
+| 봇 사진(적용본 512px) | `~/Documents/Claude/bot-avatars/적용_2026-12-05c/`(모루) · 이 저장소 `assets/avatars/`(콜리·티끌·별지기·몽당) | 지금 쓰는 것 |
 | 화풍 참고 시트 | `bot-avatars/캐릭터_시안/2_이모티콘_시트.png`(확정) · 1·3번 시트(접은 화풍) · `4_벼리_2차_시트.png` | 새 그림의 참고 그림 |
 | 구분 연구·도구 | `bot-avatars/연구_2026-12-05/`(README · `_src/lab.py` · `run_gen.sh` · 시트·칸·바탕색 비교) | D24 측정·Codex 생성 |
 | 지난 시안 | `bot-avatars/`(A~G PNG, `_지난시안/` 금박, `_src/` SVG·gen 코드) · `모루_2026-12-05/` | 참고용, 접은 안 포함 |

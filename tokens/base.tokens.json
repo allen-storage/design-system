@@ -34,13 +34,13 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.0431,
-              0.2667,
-              0.1137
+              0.0824,
+              0.4196,
+              0.1804
             ],
-            "hex": "#0b441d"
+            "hex": "#156b2e"
           },
-          "$description": "티끌 봇 사진 바탕(초록)"
+          "$description": "티끌 봇 사진 바탕(초록) — 별지기 남색과 24px에서 갈리게 밝힘"
         },
         "body": {
           "$value": {
@@ -52,7 +52,7 @@
             ],
             "hex": "#ffd25a"
           },
-          "$description": "티끌 몸(노랑)"
+          "$description": "티끌 몸(햄스터 노랑)"
         }
       },
       "byeoljigi": {
@@ -78,7 +78,7 @@
             ],
             "hex": "#fff6de"
           },
-          "$description": "별지기 몸(크림)"
+          "$description": "별지기 몸(부엉이 크림)"
         }
       },
       "moru": {
