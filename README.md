@@ -1,6 +1,6 @@
 # Allen 디자인 시스템
 
-Allen 개인 산출물의 모양 규칙. 관리: 몽당. 페이지 방향은 **C 차분한 업무용**, 화면은 **다크 모드 하나**(짙은 바탕·밝은 글자·푸른 남색 하나), 캐릭터는 **2번 이모티콘 손그림** 식구.
+Allen 개인 산출물의 모양 규칙. 관리: 몽당. 페이지 방향은 **C 차분한 업무용**, 화면은 **놓이는 곳을 따름**(밝은 화면·다크 화면 값이 짝, 구글 문서류·인쇄는 밝게), 캐릭터는 **2번 이모티콘 손그림** 식구.
 
 ## 먼저 알 것
 
@@ -16,7 +16,7 @@ Allen 개인 산출물의 모양 규칙. 관리: 몽당. 페이지 방향은 **C
 |---|---|
 | 페이지·차트·슬라이드 | `foundations/README.md`, 정답 예시 `examples/report.html`·`examples/chart.html` |
 | 캐릭터·봇 사진·아이콘 | `characters/README.md`, `characters/gen_template.txt` |
-| 색·글자·간격 값 | `tokens.css`(자동 생성) ← 원본 `tokens/base·dark.tokens.json`(DTCG 2025.10) |
+| 색·글자·간격 값 | `tokens.css`(자동 생성) ← 원본 `tokens/base·light·dark.tokens.json`(DTCG 2025.10) |
 | 검사·변환 | `tools/README.md` |
 | 결정 이유·접은 안 | `decisions.md` |
 | 바뀐 것 | `CHANGELOG.md` |

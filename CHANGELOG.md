@@ -2,6 +2,11 @@
 
 버전 규칙: 토큰·규칙 이름을 바꾸거나 지우면 큰 번호(1.0 → 2.0), 값 조정·규칙 추가는 가운데 번호(0.1 → 0.2), 문구만 고치면 끝 번호(0.2.0 → 0.2.1). 1.0은 v1(페이지용 색·글꼴)을 확정할 때.
 
+## 0.6.0 — 2026-12-13
+
+- 화면 = **놓이는 곳을 따름**(Allen 선택): 밝은 화면 값 되살림(`tokens/light.tokens.json`, base에 white·ink·gray·navy-100/700·amber-700·red-700·green-700). `tokens.css`는 `:root` 밝은 값 + `prefers-color-scheme: dark` 다크 값, `data-theme`으로 고정. 대비 32건 통과.
+- `foundations/README.md` 5장(놓이는 곳 표)·8장(구글 시트·문서·슬라이드 값·시트 테마·맑은 고딕), `skills/design-apply` 5·6번, 연구 `research/2026-12-13_밝은화면_다크화면.md`.
+
 ## 0.5.1 — 2026-12-07
 
 - 그림 도구 Codex → 제미나이(`agy`): `characters/README.md`에 '그리는 법', `gen_template.txt`·`gen_example.txt`를 제미나이용으로, `inventory.md`·`decisions.md` 고침. 한 번에 그리는 `tools/gen_sheet.sh`(모루, PR #2).

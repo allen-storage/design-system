@@ -1,14 +1,22 @@
 /* 자동 생성 — 고치지 말 것. 원본은 tokens/*.tokens.json (tools/build_tokens.py) */
 
 :root {
-  color-scheme: dark;
-  --accent-fill: #9db7ff;
-  --accent-on: #121214;
+  --accent-fill: #1f3d7a;
+  --accent-on: #ffffff;
   --base-amber-400: #c58b2c;
+  --base-amber-700: #a35f00;
+  --base-gray-100: #f4f5f7;
+  --base-gray-200: #e5e5ea;
+  --base-gray-300: #c9ccd3;
+  --base-gray-700: #5f6368;
   --base-green-300: #6fd38a;
+  --base-green-700: #1a7f37;
+  --base-ink: #1c1c1e;
   --base-mist-100: #ececef;
   --base-mist-400: #a1a1aa;
+  --base-navy-100: #e8eefb;
   --base-navy-400: #6f8fd0;
+  --base-navy-700: #1f3d7a;
   --base-navy-900: #25314d;
   --base-night-500: #3a3a41;
   --base-night-600: #2c2c31;
@@ -17,17 +25,19 @@
   --base-night-900: #121214;
   --base-periwinkle-300: #9db7ff;
   --base-red-300: #ff8a80;
+  --base-red-700: #b42318;
   --base-slate-400: #8a93a6;
-  --bg-accent-subtle: #25314d;
-  --bg-page: #121214;
-  --bg-subtle: #1f1f23;
-  --bg-surface: #1a1a1d;
-  --border-default: #2c2c31;
-  --border-strong: #3a3a41;
-  --chart-1: #9db7ff;
+  --base-white: #ffffff;
+  --bg-accent-subtle: #e8eefb;
+  --bg-page: #ffffff;
+  --bg-subtle: #f4f5f7;
+  --bg-surface: #ffffff;
+  --border-default: #e5e5ea;
+  --border-strong: #c9ccd3;
+  --chart-1: #1f3d7a;
   --chart-2: #6f8fd0;
   --chart-3: #8a93a6;
-  --chart-4: #c58b2c;
+  --chart-4: #a35f00;
   --family-byeoljigi-bg: #06184a;
   --family-byeoljigi-body: #fff6de;
   --family-colli-bg: #fdda55;
@@ -66,6 +76,48 @@
   --space-4: 4px;
   --space-48: 48px;
   --space-8: 8px;
+  --status-negative: #b42318;
+  --status-positive: #1a7f37;
+  --text-accent: #1f3d7a;
+  --text-primary: #1c1c1e;
+  --text-secondary: #5f6368;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent-fill: #9db7ff;
+    --accent-on: #121214;
+    --bg-accent-subtle: #25314d;
+    --bg-page: #121214;
+    --bg-subtle: #1f1f23;
+    --bg-surface: #1a1a1d;
+    --border-default: #2c2c31;
+    --border-strong: #3a3a41;
+    --chart-1: #9db7ff;
+    --chart-2: #6f8fd0;
+    --chart-3: #8a93a6;
+    --chart-4: #c58b2c;
+    --status-negative: #ff8a80;
+    --status-positive: #6fd38a;
+    --text-accent: #9db7ff;
+    --text-primary: #ececef;
+    --text-secondary: #a1a1aa;
+  }
+}
+
+:root[data-theme="dark"] {
+  --accent-fill: #9db7ff;
+  --accent-on: #121214;
+  --bg-accent-subtle: #25314d;
+  --bg-page: #121214;
+  --bg-subtle: #1f1f23;
+  --bg-surface: #1a1a1d;
+  --border-default: #2c2c31;
+  --border-strong: #3a3a41;
+  --chart-1: #9db7ff;
+  --chart-2: #6f8fd0;
+  --chart-3: #8a93a6;
+  --chart-4: #c58b2c;
   --status-negative: #ff8a80;
   --status-positive: #6fd38a;
   --text-accent: #9db7ff;

@@ -1,0 +1,86 @@
+{
+  "$description": "밝은 화면 역할 색",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "page": {
+        "$value": "{color.base.white}",
+        "$description": "페이지 바탕"
+      },
+      "surface": {
+        "$value": "{color.base.white}",
+        "$description": "카드·표 면"
+      },
+      "subtle": {
+        "$value": "{color.base.gray-100}",
+        "$description": "옅은 면(표 머리·코드)"
+      },
+      "accent-subtle": {
+        "$value": "{color.base.navy-100}",
+        "$description": "강조 옅은 면(형광펜·선택된 줄)"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.base.ink}",
+        "$description": "본문"
+      },
+      "secondary": {
+        "$value": "{color.base.gray-700}",
+        "$description": "보조·설명"
+      },
+      "accent": {
+        "$value": "{color.base.navy-700}",
+        "$description": "링크·강조 글자"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.base.gray-200}",
+        "$description": "기본 선"
+      },
+      "strong": {
+        "$value": "{color.base.gray-300}",
+        "$description": "굵은 선·표 머리 아래"
+      }
+    },
+    "accent": {
+      "fill": {
+        "$value": "{color.base.navy-700}",
+        "$description": "채운 버튼·주 계열"
+      },
+      "on": {
+        "$value": "{color.base.white}",
+        "$description": "채운 버튼 위 글자"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{color.base.navy-700}",
+        "$description": "주 계열(남색)"
+      },
+      "2": {
+        "$value": "{color.base.navy-400}",
+        "$description": "둘째 계열"
+      },
+      "3": {
+        "$value": "{color.base.slate-400}",
+        "$description": "조용한 나머지"
+      },
+      "4": {
+        "$value": "{color.base.amber-700}",
+        "$description": "강조 한 곳만"
+      }
+    },
+    "status": {
+      "negative": {
+        "$value": "{color.base.red-700}",
+        "$description": "문제·감소"
+      },
+      "positive": {
+        "$value": "{color.base.green-700}",
+        "$description": "좋음·증가"
+      }
+    }
+  }
+}

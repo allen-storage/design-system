@@ -193,6 +193,138 @@
       }
     },
     "base": {
+      "white": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        },
+        "$description": "흰 바탕"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.1098,
+            0.1176
+          ],
+          "hex": "#1c1c1e"
+        },
+        "$description": "본문 글자(밝은 화면)"
+      },
+      "gray-100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.9608,
+            0.9686
+          ],
+          "hex": "#f4f5f7"
+        },
+        "$description": "옅은 면(밝은 화면)"
+      },
+      "gray-200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.898,
+            0.898,
+            0.9176
+          ],
+          "hex": "#e5e5ea"
+        },
+        "$description": "선(밝은 화면)"
+      },
+      "gray-300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7882,
+            0.8,
+            0.8275
+          ],
+          "hex": "#c9ccd3"
+        },
+        "$description": "굵은 선(밝은 화면)"
+      },
+      "gray-700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3725,
+            0.3882,
+            0.4078
+          ],
+          "hex": "#5f6368"
+        },
+        "$description": "보조 글자(밝은 화면)"
+      },
+      "navy-100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.9333,
+            0.9843
+          ],
+          "hex": "#e8eefb"
+        },
+        "$description": "옅은 남색 면"
+      },
+      "navy-700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.2392,
+            0.4784
+          ],
+          "hex": "#1f3d7a"
+        },
+        "$description": "강조 남색(밝은 화면)"
+      },
+      "amber-700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392,
+            0.3725,
+            0.0
+          ],
+          "hex": "#a35f00"
+        },
+        "$description": "차트 강조 한 곳(밝은 화면)"
+      },
+      "red-700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.1373,
+            0.0941
+          ],
+          "hex": "#b42318"
+        },
+        "$description": "문제·감소(밝은 화면)"
+      },
+      "green-700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.498,
+            0.2157
+          ],
+          "hex": "#1a7f37"
+        },
+        "$description": "좋음·증가(밝은 화면)"
+      },
       "navy-400": {
         "$value": {
           "colorSpace": "srgb",
