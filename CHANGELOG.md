@@ -2,6 +2,12 @@
 
 버전 규칙: 토큰·규칙 이름을 바꾸거나 지우면 큰 번호(1.0 → 2.0), 값 조정·규칙 추가는 가운데 번호(0.1 → 0.2), 문구만 고치면 끝 번호(0.2.0 → 0.2.1). 1.0은 v1(페이지용 색·글꼴)을 확정할 때.
 
+## 0.7.0 — 2026-12-14
+
+- 새 식구 **다락지기**: 골판지 상자 + 금색 열쇠(`assets/avatars/다락지기.png`), 색 `--family-darakjigi-bg` #39c5e6 · `--family-darakjigi-body` #d2a272.
+- 그림 도구 제미나이 → **캔바**(참고 그림을 붙여 `generate-image`): `characters/README.md` '그리는 법', `gen_template.txt`·`gen_example.txt`를 캔바용으로, 제미나이 것은 `gen_template_gemini.txt`·`gen_example_gemini.txt`로(예비). `inventory.md`·`decisions.md` 고침.
+- 기준은 이 GitHub 저장소(캔바·피그마에 만든 것은 사본)를 `decisions.md`에 적음.
+
 ## 0.6.0 — 2026-12-13
 
 - 화면 = **놓이는 곳을 따름**(Allen 선택): 밝은 화면 값 되살림(`tokens/light.tokens.json`, base에 white·ink·gray·navy-100/700·amber-700·red-700·green-700). `tokens.css`는 `:root` 밝은 값 + `prefers-color-scheme: dark` 다크 값, `data-theme`으로 고정. 대비 32건 통과.
