@@ -158,6 +158,32 @@
           },
           "$description": "다락지기 몸(골판지 상자)"
         }
+      },
+      "chagok": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2118,
+              0.8863,
+              0.3804
+            ],
+            "hex": "#36e261"
+          },
+          "$description": "차곡 봇 사진 바탕(밝은 초록) — 그린 그대로 #3bcc5f는 티끌과 D24 31.6이라 밝힘"
+        },
+        "body": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.9176,
+              0.7765
+            ],
+            "hex": "#f6eac6"
+          },
+          "$description": "차곡 몸(크림 책)"
+        }
       }
     },
     "project": {
