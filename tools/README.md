@@ -8,6 +8,7 @@
 python3 tools/build_tokens.py          # tokens/*.tokens.json → tokens.css
 python3 tools/check.py                 # 대비 검사(light·dark)
 python3 tools/check.py page.html a.css # 토큰에 없는 색 찾기
+python3 tools/check_page.py page.html  # 화면 점검(크롬으로 380·1180 폭에서)
 python3 -m unittest discover -s tests  # 시험
 ```
 
@@ -27,6 +28,15 @@ python3 -m unittest discover -s tests  # 시험
 ## check.py
 - 인자 없음: 있는 테마(지금은 dark 하나)만, 없는 테마는 경고 없이 건너뛰고 `color.text.*` × `color.bg.*`는 4.5:1, `color.chart.*` × `color.bg.page`는 3:1 이상인지(WCAG 2.2) 표로 보여 줍니다.
 - 파일 인자: `#rgb`·`#rrggbb`·`#rrggbbaa`·`rgb()`·`rgba()` 중 토큰에 없는 색을 `파일:줄: 색 — … var(--가까운-토큰)(ΔE n)` 으로 알립니다(가까운 정도는 CIELAB ΔE76). 주석, `var(--…)`, `href="#…"`, `tokens.css`는 건너뜁니다.
+
+## check_page.py
+대시보드·화면 시안을 넘기기 전에 셀 수 있는 것을 거릅니다(`foundations/dashboard.md` 6장). 맥의 Google Chrome을 headless로 씁니다(`--chrome`으로 경로 변경).
+- 처음 열린 모습만 봅니다. 접힌 `details` 안은 보지 않습니다.
+- **고칠 것**(종료 코드 1): 글자 크기가 `font.size` 단계 밖 · 큰 숫자(36px 이상 숫자 글)가 둘 이상 · 틀 밖으로 나간 요소 · 안내 글("누르면 … 나와요")
+- **볼 것**: 제목(h1~h6·summary·`data-title`)이 해요체로 끝남 · 같은 글(10자 이상)이 두 번 · 13px 글이 보이는 글의 70% 넘음
+- `--width`(여러 번), `--root '#frame'`(시안 도구 띠 빼기), `--query 'page=tax&w={w}'`(`{w}`는 폭).
+- 점검용 사본(`.check_page_<번호>.html`)을 같은 폴더에 잠깐 만들었다가 지웁니다.
+- 정리 문서(`examples/report.html`)는 숫자 타일 줄이 있어 '큰 숫자 하나'에 걸립니다. 이 점검은 대시보드용입니다.
 
 ## 종료 코드
 - `0`: 문제 없음

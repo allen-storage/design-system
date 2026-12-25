@@ -624,6 +624,20 @@
       }
     },
     "size": {
+      "display": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "화면에 하나뿐인 가장 중요한 숫자(예: 대시보드 순자산). 넓은 화면"
+      },
+      "display-compact": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "같은 숫자의 아이패드 세로 폭. 휴대폰에서는 title(36)"
+      },
       "$type": "dimension",
       "title": {
         "$value": {
