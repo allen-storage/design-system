@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -35,8 +36,9 @@ class Review(unittest.TestCase):
         self.assertEqual(fails, [])
 
     def test_guide_text(self):
-        fails, _ = review([item("막대를 누르면 금액과 어디서 왔는지 나와요.", 13)])
-        self.assertIn("안내 글", fails[0])
+        for t in ["막대를 누르면 금액과 어디서 왔는지 나와요.", "달을 누르면 그 달 일정"]:
+            fails, _ = review([item(t, 13)])
+            self.assertIn("안내 글", fails[0], t)
 
     def test_overflow(self):
         fails, _ = review([item("가")], over=["tk"])
@@ -66,6 +68,23 @@ class Numbers(unittest.TestCase):
             self.assertTrue(C.is_number(t), t)
         for t in ["연말정산 할 일 1개", "", "D-day"]:
             self.assertFalse(C.is_number(t), t)
+
+
+@unittest.skipUnless(Path(C.CHROME).exists(), "크롬이 없는 컴퓨터")
+class RealWidth(unittest.TestCase):
+    """크롬 창은 500px보다 좁아지지 않는다. 380이 진짜 380인지 media query로 본다."""
+
+    def test_opens_at_true_widths(self):
+        page = ('<!doctype html><meta charset="utf-8"><style>body{margin:0;font-size:16px}'
+                '@media(max-width:400px){p{font-size:15px}}</style>'
+                '<body><p id="q"></p><script>q.textContent = location.search</script></body>')
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "이름 띄움.html"
+            f.write_text(page, encoding="utf-8")
+            got = C.collect(f, [380, 1180], "body", "a=1&w={w}", C.CHROME)
+            seen = {w: (x["items"][0]["px"], x["items"][0]["t"]) for w, x in got.items()}
+            self.assertEqual(seen, {380: (15, "?a=1&w=380"), 1180: (16, "?a=1&w=1180")})
+            self.assertEqual(len(list(Path(d).iterdir())), 1)  # 점검용 사본을 남기지 않음
 
 
 if __name__ == "__main__":

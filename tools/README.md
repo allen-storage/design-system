@@ -30,9 +30,9 @@ python3 -m unittest discover -s tests  # 시험
 - 파일 인자: `#rgb`·`#rrggbb`·`#rrggbbaa`·`rgb()`·`rgba()` 중 토큰에 없는 색을 `파일:줄: 색 — … var(--가까운-토큰)(ΔE n)` 으로 알립니다(가까운 정도는 CIELAB ΔE76). 주석, `var(--…)`, `href="#…"`, `tokens.css`는 건너뜁니다.
 
 ## check_page.py
-대시보드·화면 시안을 넘기기 전에 셀 수 있는 것을 거릅니다(`foundations/dashboard.md` 6장). 맥의 Google Chrome을 headless로 씁니다(`--chrome`으로 경로 변경).
+대시보드·화면 시안을 넘기기 전에 셀 수 있는 것을 거릅니다(`foundations/dashboard.md` 6장). 맥의 Google Chrome을 headless로 씁니다(`--chrome`으로 경로 변경). 크롬 창은 500px보다 좁아지지 않아서, 창이 아니라 iframe의 폭으로 380을 맞춥니다.
 - 처음 열린 모습만 봅니다. 접힌 `details` 안은 보지 않습니다.
-- **고칠 것**(종료 코드 1): 글자 크기가 `font.size` 단계 밖 · 큰 숫자(36px 이상 숫자 글)가 둘 이상 · 틀 밖으로 나간 요소 · 안내 글("누르면 … 나와요")
+- **고칠 것**(종료 코드 1): 글자 크기가 `font.size` 단계 밖 · 큰 숫자(36px 이상 숫자 글)가 둘 이상 · 틀 밖으로 나간 요소 · 안내 글("누르면"이 든 글)
 - **볼 것**: 제목(h1~h6·summary·`data-title`)이 해요체로 끝남 · 같은 글(10자 이상)이 두 번 · 13px 글이 보이는 글의 70% 넘음
 - `--width`(여러 번), `--root '#frame'`(시안 도구 띠 빼기), `--query 'page=tax&w={w}'`(`{w}`는 폭).
 - 점검용 사본(`.check_page_<번호>.html`)을 같은 폴더에 잠깐 만들었다가 지웁니다.

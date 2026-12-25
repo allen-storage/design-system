@@ -29,7 +29,7 @@
 - 글꼴은 **Pretendard 하나**(`--font-family-sans`). Orca 채팅 그림·HTML 파일은 `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css`를 불러온다. claude.ai 아티팩트는 외부 글꼴 CSS가 Google Fonts만 열려 있어 넣지 않는다 — 글꼴 줄의 대체 글꼴(Apple SD Gothic Neo 등)로 보인다.
 - 크기는 네 단계만: 제목 `--font-size-title`(36) · 소제목 `--font-size-heading`(22) · 본문 `--font-size-body`(16) · 작은 글 `--font-size-small`(13, 이보다 작게 쓰지 않음).
 - 큰 숫자 한 단계만 더 있다: `--font-size-display`(48, 넓은 화면) · `--font-size-display-compact`(44, 아이패드 세로). 휴대폰에서는 제목 크기(36)로 내린다. 한 화면에 하나뿐인 가장 중요한 숫자(예: 대시보드 순자산)에만 쓰고, 굵기 700 · 줄 간격 1.15.
-- 바탕 글자(페이지·틀·카드)는 본문(16)으로 둔다. 작은 글(13)은 기준일·단위·도움말 같은 덧붙임에만 하나하나 준다. 바탕을 13으로 두면 읽는 글까지 작아진다(2026-12-26 대시보드 시안에서 일어남, 까닭은 `dashboard.md` 3장).
+- 바탕 글자(페이지·틀·카드)는 본문(16)으로 둔다. 작은 글(13)은 기준일·단위·도움말 같은 덧붙임에만 하나하나 준다. 바탕을 13으로 두면 읽는 글까지 작아진다(2026-12-25 대시보드 시안에서 일어남, 까닭은 `dashboard.md` 3장).
 - 굵기: 제목 600, 숫자·강조 700, 본문 400. 줄 간격: 제목 1.25, 본문 1.6.
 - 제목은 결론을 말한다("12월 지출 8% 줄었다"). 꾸밈 글자(기울임·색 바꾼 단어·영문 대문자 머리표)는 쓰지 않는다.
 - 숫자 열은 `font-variant-numeric: tabular-nums`, 오른쪽 정렬.

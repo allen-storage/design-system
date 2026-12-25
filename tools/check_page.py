@@ -4,10 +4,10 @@
 - 글자 크기가 단계(tokens의 font.size) 밖인가
 - 큰 숫자(36px 이상, 숫자가 든 글)가 한 화면에 둘 이상인가
 - 틀 밖으로 나간 요소가 있나
-- 안내 글("누르면 … 나와요")이 있나
+- 안내 글("누르면 … 나와요", "달을 누르면 그 달 일정")이 있나
 - 제목(h1~h6 · summary · data-title)이 해요체('요')로 끝나나
 - 같은 글이 한 화면에 두 번 나오나
-- 13px 글이 보이는 글의 70%를 넘나(읽는 글까지 13px로 내려앉은 흔적. 12/26 대시보드 시안: 바탕 13px일 때 91~96%, 단계를 지킨 뒤 54~59%)
+- 13px 글이 보이는 글의 70%를 넘나(읽는 글까지 13px로 내려앉은 흔적. 12/25 대시보드 시안: 바탕 13px일 때 91~96%, 단계를 지킨 뒤 54~59%)
 
 처음 열린 모습(접힌 것은 접힌 채)만 본다. 판단이 필요한 것(3초 안에 보이나, 지워도 되는 글인가)은 사람이 본다.
 """
@@ -29,10 +29,10 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 HERO_MIN = 36
 SMALL_SHARE_MAX = 0.70
 DUP_MIN_CHARS = 10
-GUIDE_RE = re.compile(r"(누르면|눌러서|누르세요|탭하면|클릭하면)[^.。]{0,40}?(나와요|보여요|열려요|펼쳐져요|볼 수 있어요)")
+GUIDE_RE = re.compile(r"누르면|눌러서|누르세요|탭하면|클릭하면")
 POLITE_END_RE = re.compile(r"요[.!?…]?$")
 
-# 페이지 안에서 돌아 보이는 글을 모아 <pre id="__check_page">에 JSON으로 적는다
+# 페이지 안에서 돌아 보이는 글을 모아 바깥 틀(WRAP)로 보낸다
 COLLECT_JS = r"""
 addEventListener('load', () => setTimeout(() => {
   const root = document.querySelector(__ROOT__) || document.body, rr = root.getBoundingClientRect();
@@ -50,10 +50,15 @@ addEventListener('load', () => setTimeout(() => {
     items.push({ t: own, px: Math.round(parseFloat(getComputedStyle(e).fontSize)),
                  title: head ? head.textContent.replace(/\s+/g, ' ').trim() : '' });
   });
-  const pre = document.createElement('pre'); pre.id = '__check_page'; pre.hidden = true;
-  pre.textContent = JSON.stringify({ items, over }); document.body.append(pre);
+  parent.postMessage({ w: innerWidth, items, over }, '*');
 }, 500));
 """
+# 크롬 창은 500px보다 좁아지지 않아서(맥, 2026-12 확인) 창 폭이 아니라 iframe 폭으로 연다.
+# 폭마다 iframe 하나씩 나란히 두고, 돌아온 글을 <pre id="__check_page">에 폭별로 적는다.
+WRAP = """<!doctype html><meta charset="utf-8"><body style="margin:0;display:flex"><script>
+const got = {}, pre = document.createElement('pre'); pre.id = '__check_page'; pre.hidden = true; document.body.append(pre);
+addEventListener('message', e => { if (!e.data.items) return; got[e.data.w] = e.data; pre.textContent = JSON.stringify(got); });
+</script>__FRAMES__"""
 DUMP_RE = re.compile(r'<pre id="__check_page" hidden="">(.*?)</pre>', re.S)
 
 
@@ -95,25 +100,33 @@ def review(data, sizes):
     return fails, warns
 
 
-def collect(page, width, root, query, chrome):
-    """크롬(headless)으로 page를 폭 width에서 열어 보이는 글을 모은다. 점검용 사본은 같은 폴더에 잠깐 두었다 지운다."""
+def collect(page, widths, root, query, chrome):
+    """크롬(headless)으로 page를 폭마다 열어 보이는 글을 모은다. {폭: {items, over}}.
+
+    점검용 사본은 상대 경로(tokens.css 등)가 그대로 풀리게 같은 폴더에 잠깐 두었다 지운다.
+    """
     src = page.read_text(encoding="utf-8")
     js = COLLECT_JS.replace("__ROOT__", json.dumps(root))
-    tmp = page.with_name(f".check_page_{os.getpid()}.html")
-    prof = tempfile.mkdtemp(prefix="check_page_")
-    try:
-        tmp.write_text(src.replace("</body>", f"<script>{js}</script></body>", 1), encoding="utf-8")
-        url = tmp.resolve().as_uri() + ("?" + query.replace("{w}", str(width)) if query else "")
-        out = subprocess.run([chrome, "--headless=new", f"--user-data-dir={prof}", "--hide-scrollbars",
-                              f"--window-size={width},1200", "--virtual-time-budget=5000", "--dump-dom", url],
-                             capture_output=True, text=True, timeout=60).stdout
-    finally:
-        tmp.unlink(missing_ok=True)
-        subprocess.run(["rm", "-rf", prof], check=False)
+    copy = page.with_name(f".check_page_{os.getpid()}.html")
+    with tempfile.TemporaryDirectory(prefix="check_page_", ignore_cleanup_errors=True) as tmp:
+        try:
+            copy.write_text(src.replace("</body>", f"<script>{js}</script></body>", 1), encoding="utf-8")
+            url = copy.resolve().as_uri() + ("?" + query if query else "")
+            frames = "".join(f'<iframe src="{html.escape(url.replace("{w}", str(w)))}" '
+                             f'style="flex:none;width:{w}px;height:1200px;border:0"></iframe>' for w in widths)
+            wrap = Path(tmp) / "wrap.html"
+            wrap.write_text(WRAP.replace("__FRAMES__", frames), encoding="utf-8")
+            out = subprocess.run([chrome, "--headless=new", f"--user-data-dir={tmp}/profile", "--hide-scrollbars",
+                                  f"--window-size={max(500, sum(widths))},1200", "--virtual-time-budget=5000",
+                                  "--dump-dom", wrap.as_uri()], capture_output=True, text=True, timeout=60).stdout
+        finally:
+            copy.unlink(missing_ok=True)
     m = DUMP_RE.search(out)
-    if not m:
-        raise RuntimeError(f"{width}px: 글을 모으지 못했어요(페이지에 </body>가 있는지, 크롬 경로가 맞는지 보세요)")
-    return json.loads(html.unescape(m.group(1)))
+    got = {int(w): d for w, d in json.loads(html.unescape(m.group(1)) or "{}").items()} if m else {}
+    missing = [w for w in widths if w not in got]
+    if missing:
+        raise RuntimeError(f"{missing}px: 글을 모으지 못했어요(페이지에 </body>가 있는지, 크롬 경로가 맞는지 보세요)")
+    return got
 
 
 def main(argv=None):
@@ -126,8 +139,10 @@ def main(argv=None):
     ap.add_argument("--base", type=Path, default=T.DEFAULT_BASE)
     a = ap.parse_args(argv)
     sizes, code = allowed_sizes(a.base), 0
-    for w in a.width or [380, 1180]:
-        fails, warns = review(collect(a.page, w, a.root, a.query, a.chrome), sizes)
+    widths = a.width or [380, 1180]
+    got = collect(a.page, widths, a.root, a.query, a.chrome)
+    for w in widths:
+        fails, warns = review(got[w], sizes)
         print(f"[{w}px] 고칠 것 {len(fails)} · 볼 것 {len(warns)}")
         for f in fails:
             print(f"  고칠 것: {f}")
