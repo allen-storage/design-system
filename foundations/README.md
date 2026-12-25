@@ -18,10 +18,11 @@
 | `--border-default` / `--border-strong` | 기본 선 / 표 머리 아래·굵은 선 |
 | `--accent-fill` / `--accent-on` | 채운 버튼 / 그 위 글자 |
 | `--chart-1` ~ `--chart-4` | 차트: 1 주 계열(남색) · 2 둘째 · 3 조용한 나머지 · 4 강조 한 곳만 |
-| `--status-negative` / `--status-positive` | 문제·감소 / 좋음·증가 |
+| `--status-negative` / `--status-caution` / `--status-positive` | 문제·감소 / 지켜보기·주의 / 좋음·증가 |
 
 - 강조색(남색)은 한 화면에서 한 가지 일에만: 주 계열, 링크, 채운 버튼 하나.
 - 이모티콘 식구 색(`--family-*`)은 캐릭터 그림에만. 페이지 바탕·차트 색으로 쓰지 않는다.
+- 상태(신호등)는 색과 모양을 함께 쓴다: 문제 `●`(`--status-negative`) · 지켜보기 `◆`(`--status-caution`) · 좋음 `✓`(`--status-positive`) · 아직 모름 `?`(`--text-secondary`). 모양 옆에 짧은 글자를 붙인다. `▲`·`▼`는 오름·내림 뜻으로 남겨 두고 상태에 쓰지 않는다. `!`는 획이 가늘어 색이 잘 안 보여서 쓰지 않는다.
 
 ## 2. 글자
 

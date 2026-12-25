@@ -413,6 +413,30 @@
         },
         "$description": "차트 강조 한 곳(어두운 화면)"
       },
+      "yellow-700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5412,
+            0.3922,
+            0
+          ],
+          "hex": "#8a6400"
+        },
+        "$description": "지켜보기·주의(밝은 화면) — 호박색 amber-700보다 노랑 쪽으로 옮겨 빨강과 떨어뜨림"
+      },
+      "yellow-300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8902,
+            0.702,
+            0.2549
+          ],
+          "hex": "#e3b341"
+        },
+        "$description": "지켜보기·주의(어두운 화면)"
+      },
       "night-900": {
         "$value": {
           "colorSpace": "srgb",

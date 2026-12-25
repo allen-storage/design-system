@@ -80,6 +80,10 @@
       "positive": {
         "$value": "{color.base.green-700}",
         "$description": "좋음·증가"
+      },
+      "caution": {
+        "$value": "{color.base.yellow-700}",
+        "$description": "지켜보기·주의"
       }
     }
   }
