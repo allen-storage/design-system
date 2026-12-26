@@ -18,6 +18,18 @@
       "accent-subtle": {
         "$value": "{color.base.navy-900}",
         "$description": "강조 옅은 면(형광펜·선택된 줄)"
+      },
+      "canvas": {
+        "$value": "{color.base.night-900}",
+        "$description": "대시보드 바탕(칸을 선이 아니라 밝기로 나눌 때)"
+      },
+      "card": {
+        "$value": "{color.base.night-700}",
+        "$description": "canvas 위의 칸"
+      },
+      "track": {
+        "$value": "{color.base.night-500}",
+        "$description": "막대의 빈 부분. 글을 올리지 않음"
       }
     },
     "text": {

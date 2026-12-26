@@ -159,6 +159,14 @@ class Contrast(unittest.TestCase):
         self.assertEqual(chart[5], "통과")
 
 
+class NoTextSurface(unittest.TestCase):
+    def test_track_is_left_out_of_text_contrast(self):
+        color = lambda path, value: (path, "color", {"hex": value})
+        base = {"t": color("color.text.primary", "#1c1c1e"), "k": color("color.bg.track", "#1c1c1e"),
+                "c": color("color.bg.card", "#ffffff")}
+        self.assertEqual([r[2] for r in check.contrast_rows(base, {}, "light")], ["color.bg.card"])
+
+
 class Files(unittest.TestCase):
     def test_html_lines_and_suggestion(self):
         code, out, _ = run(check, ARGS + [str(FIX / "sample.html")])

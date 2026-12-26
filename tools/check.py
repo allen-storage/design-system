@@ -13,6 +13,9 @@ RGB_RE = re.compile(r"rgba?\(\s*([\d.]+%?)[\s,]+([\d.]+%?)[\s,]+([\d.]+%?)(?:\s*
 COMMENT_RE = re.compile(r"/\*.*?\*/|<!--.*?-->", re.S)
 
 
+NO_TEXT = {"color.bg.track"}  # 막대의 빈 부분이라 글을 올리지 않는다
+
+
 def _is_color(entry):
     typ, val = entry[1], entry[2]
     return typ == "color" and isinstance(val, dict) and "hex" in val
@@ -28,7 +31,7 @@ def theme_colors(base, theme):
 def contrast_rows(base, theme, name):
     cols = theme_colors(base, theme)
     texts = sorted(p for p in cols if p.startswith("color.text."))
-    bgs = sorted(p for p in cols if p.startswith("color.bg."))
+    bgs = sorted(p for p in cols if p.startswith("color.bg.") and p not in NO_TEXT)
     charts = sorted(p for p in cols if p.startswith("color.chart."))
     rows = []
     for t in texts:

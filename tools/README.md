@@ -26,7 +26,7 @@ python3 -m unittest discover -s tests  # 시험
 - light만 있거나 둘 다 없으면 없는 파일에 대해 경고만 내고 있는 것으로 만듭니다.
 
 ## check.py
-- 인자 없음: 있는 테마(지금은 dark 하나)만, 없는 테마는 경고 없이 건너뛰고 `color.text.*` × `color.bg.*`는 4.5:1, `color.chart.*` × `color.bg.page`는 3:1 이상인지(WCAG 2.2) 표로 보여 줍니다.
+- 인자 없음: 있는 테마(지금은 dark 하나)만, 없는 테마는 경고 없이 건너뛰고 `color.text.*` × `color.bg.*`는 4.5:1(글을 올리지 않는 `color.bg.track`은 뺌), `color.chart.*` × `color.bg.page`는 3:1 이상인지(WCAG 2.2) 표로 보여 줍니다.
 - 파일 인자: `#rgb`·`#rrggbb`·`#rrggbbaa`·`rgb()`·`rgba()` 중 토큰에 없는 색을 `파일:줄: 색 — … var(--가까운-토큰)(ΔE n)` 으로 알립니다(가까운 정도는 CIELAB ΔE76). 주석, `var(--…)`, `href="#…"`, `tokens.css`는 건너뜁니다.
 
 ## check_page.py

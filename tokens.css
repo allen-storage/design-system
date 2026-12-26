@@ -31,9 +31,12 @@
   --base-yellow-300: #e3b341;
   --base-yellow-700: #8a6400;
   --bg-accent-subtle: #e8eefb;
+  --bg-canvas: #f4f5f7;
+  --bg-card: #ffffff;
   --bg-page: #ffffff;
   --bg-subtle: #f4f5f7;
   --bg-surface: #ffffff;
+  --bg-track: #e5e5ea;
   --border-default: #e5e5ea;
   --border-strong: #c9ccd3;
   --chart-1: #1f3d7a;
@@ -97,9 +100,12 @@
     --accent-fill: #9db7ff;
     --accent-on: #121214;
     --bg-accent-subtle: #25314d;
+    --bg-canvas: #121214;
+    --bg-card: #1f1f23;
     --bg-page: #121214;
     --bg-subtle: #1f1f23;
     --bg-surface: #1a1a1d;
+    --bg-track: #3a3a41;
     --border-default: #2c2c31;
     --border-strong: #3a3a41;
     --chart-1: #9db7ff;
@@ -119,9 +125,12 @@
   --accent-fill: #9db7ff;
   --accent-on: #121214;
   --bg-accent-subtle: #25314d;
+  --bg-canvas: #121214;
+  --bg-card: #1f1f23;
   --bg-page: #121214;
   --bg-subtle: #1f1f23;
   --bg-surface: #1a1a1d;
+  --bg-track: #3a3a41;
   --border-default: #2c2c31;
   --border-strong: #3a3a41;
   --chart-1: #9db7ff;
